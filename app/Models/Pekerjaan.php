@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Pekerjaan extends Model
 {
-    protected $table = 'pekerjaan';
+    protected $table = 'yafi_540133_pekerjaan';
 
     public function pegawai()
     {

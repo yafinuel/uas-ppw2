@@ -22,13 +22,16 @@
     <script src="{{ asset('plugins/chartjs-4/chart-4.5.0.js') }}"></script>
     <script>
         const ctx1 = document.getElementById('chart1');
+        const genderLabels = {!! json_encode($genderLabels ?? ['Male','Female']) !!};
+        const genderData = {!! json_encode($genderData ?? [0,0]) !!};
+
         new Chart(ctx1, {
             type: 'pie',
             data: {
-                labels: ["Male", "Female"],
+                labels: genderLabels,
                 datasets: [{
                     label: 'Jumlah',
-                    data: [4644,4800],
+                    data: genderData,
                     backgroundColor: [
                         '#3b82f6',
                         '#ec4899'
@@ -50,20 +53,17 @@
             }
         });
 
-        const ctx2 = document.getElementById('chart2').getContext('2d');
+        const ctx2 = document.getElementById('chart2');
+        const pekerjaanLabels = {!! json_encode($pekerjaanLabels ?? []) !!};
+        const pekerjaanData = {!! json_encode($pekerjaanData ?? []) !!};
+
         new Chart(ctx2, {
             type: 'bar',
             data: {
-                labels: [
-                    "Software Engineer",
-                    "Data Analyst",
-                    "Project Manager",
-                    "System Administrator",
-                    "UI/UX Designer"
-                ],
+                labels: pekerjaanLabels,
                 datasets: [{
                     label: 'Jumlah Pegawai',
-                    data: [110, 95, 85, 75, 70],
+                    data: pekerjaanData,
                     backgroundColor: '#C0392B',
                     borderColor: '#922B21',
                     borderWidth: 1,

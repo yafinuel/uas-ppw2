@@ -23,6 +23,8 @@ class User extends Authenticatable
         'password',
     ];
 
+    protected $table = 'yafi_540133_users'; 
+
     /**
      * The attributes that should be hidden for serialization.
      *

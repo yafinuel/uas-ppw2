@@ -6,10 +6,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class Pegawai extends Model
 {
-    protected $table = 'pegawai';
+    protected $table = 'yafi_540133_pegawai';
 
-    public function pegawai()
+    protected $casts = [
+        'is_active' => 'boolean',
+    ];
+
+    public function pekerjaan()
     {
-        return $this->hasOne(Pekerjaan::class);
+        return $this->belongsTo(Pekerjaan::class);
     }
 }
